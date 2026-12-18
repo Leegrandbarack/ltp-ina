@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { supabase } from '@/integrations/supabase/client';
 import { useAdminAuth } from '@/hooks/useAdminAuth';
 import { Button } from '@/components/ui/button';
@@ -170,7 +170,7 @@ const AdminDashboard = () => {
       category: formCategory,
       published: formPublished,
       image_url: imageUrl,
-      author_id: user?.id,
+      author_id: user?.id ?? null,
     };
 
     if (editingId) {
@@ -251,7 +251,7 @@ const AdminDashboard = () => {
         file_url: fileUrl,
         category: formCategory,
         published: formPublished,
-        author_id: user?.id,
+        author_id: user?.id ?? null,
       });
       if (error) toast.error("Erreur lors de l'ajout.");
       else toast.success('Document ajouté.');
@@ -316,7 +316,7 @@ const AdminDashboard = () => {
         category: formCategory,
         published: formPublished,
         image_url: imageUrl,
-        author_id: user?.id,
+        author_id: user?.id ?? null,
       });
       if (error) toast.error("Erreur lors de l'ajout.");
       else toast.success('Image ajoutée.');
@@ -378,7 +378,7 @@ const AdminDashboard = () => {
       const { data, error } = await supabase.from('filieres').insert({
         ...payload,
         sort_order: maxOrder + 1,
-        author_id: user?.id,
+        author_id: user?.id ?? null,
       }).select().single();
       if (error) toast.error("Erreur lors de l'ajout.");
       else {
