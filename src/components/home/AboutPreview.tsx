@@ -1,4 +1,4 @@
-import { Link } from '@/lib/router-compat';
+import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle, Target, Eye, Lightbulb } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 

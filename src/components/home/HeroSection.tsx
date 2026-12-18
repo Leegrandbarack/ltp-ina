@@ -1,4 +1,4 @@
-import { Link } from '@/lib/router-compat';
+import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { ChevronRight, MapPin, School } from 'lucide-react';
 

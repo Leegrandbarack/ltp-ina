@@ -128,7 +128,7 @@ const APropos = () => {
           <div className="text-center animate-on-scroll">
             <span className="inline-block text-gold font-body font-semibold text-xs uppercase tracking-[0.2em] mb-3">Mot du Directeur</span>
             <h2 className="font-display text-3xl font-bold text-primary-foreground mb-8">Un message aux familles</h2>
-            <div className="bg-primary-foreground/[0.07] backdrop-blur-xs border border-primary-foreground/10 rounded-2xl p-8 text-left">
+            <div className="bg-primary-foreground/[0.07] backdrop-blur-sm border border-primary-foreground/10 rounded-2xl p-8 text-left">
               <p className="text-primary-foreground/80 font-body leading-relaxed mb-4">
                 Chers parents, chers élèves,
               </p>

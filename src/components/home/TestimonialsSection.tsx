@@ -43,7 +43,7 @@ export const TestimonialsSection = () => (
         {testimonials.map((t, i) => (
           <div
             key={t.name}
-            className="bg-primary-foreground/[0.07] backdrop-blur-xs border border-primary-foreground/10 rounded-2xl p-7 animate-on-scroll hover:bg-primary-foreground/10 transition-colors duration-300"
+            className="bg-primary-foreground/[0.07] backdrop-blur-sm border border-primary-foreground/10 rounded-2xl p-7 animate-on-scroll hover:bg-primary-foreground/10 transition-colors duration-300"
             style={{ transitionDelay: `${i * 100}ms` }}
           >
             <Quote className="w-8 h-8 text-primary-foreground/10 mb-3" />

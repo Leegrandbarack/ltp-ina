@@ -1,13 +1,11 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, useLocation } from '@/lib/router-compat';
+import { Navigate, useLocation } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   const [checking, setChecking] = useState(true);
   const [isAdmin, setIsAdmin] = useState(false);
   const location = useLocation();
-  const navigate = useNavigate();
-  const from = location.pathname;
 
   useEffect(() => {
     supabase.auth.getSession().then(async ({ data: { session } }) => {
@@ -26,19 +24,16 @@ const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
     });
   }, []);
 
-  // Redirect once, from an effect: a <Navigate> here re-fires on every render.
-  useEffect(() => {
-    if (!checking && !isAdmin) {
-      navigate('/admin', { state: { from }, replace: true });
-    }
-  }, [checking, isAdmin, navigate, from]);
-
-  if (checking || !isAdmin) {
+  if (checking) {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary" />
       </div>
     );
+  }
+
+  if (!isAdmin) {
+    return <Navigate to="/admin" state={{ from: location.pathname }} replace />;
   }
 
   return <>{children}</>;

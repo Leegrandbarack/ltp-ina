@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from '@/lib/router-compat';
+import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import type { User } from '@supabase/supabase-js';
 
@@ -29,7 +29,7 @@ export const useAdminAuth = () => {
           .eq('user_id', session.user.id)
           .eq('role', 'admin');
 
-        const hasAdmin = !!roles && roles.length > 0;
+        const hasAdmin = roles && roles.length > 0;
         setIsAdmin(hasAdmin);
         setLoading(false);
 
