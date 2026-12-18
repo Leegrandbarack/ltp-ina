@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { GraduationCap, MapPin, Phone, Mail, Facebook, ChevronRight } from 'lucide-react';
 
 const Footer = () => {

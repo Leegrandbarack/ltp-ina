@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation } from '@/lib/router-compat';
 import { Menu, X, GraduationCap, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import SearchDialog from './SearchDialog';

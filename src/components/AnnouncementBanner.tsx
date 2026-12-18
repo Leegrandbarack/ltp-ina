@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { X, Megaphone } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 
 const AnnouncementBanner = () => {
   const [visible, setVisible] = useState(true);

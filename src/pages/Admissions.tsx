@@ -192,7 +192,7 @@ const Admissions = () => {
                   </div>
                   <div>
                     <label className="text-sm font-body font-medium text-foreground mb-1.5 block">Sexe</label>
-                    <select required value={form.gender} onChange={(e) => update('gender', e.target.value)} className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm font-body ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                    <select required value={form.gender} onChange={(e) => update('gender', e.target.value)} className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm font-body ring-offset-background focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
                       <option value="">Sélectionner</option>
                       <option value="M">Masculin</option>
                       <option value="F">Féminin</option>
@@ -204,7 +204,7 @@ const Admissions = () => {
                   </div>
                   <div>
                     <label className="text-sm font-body font-medium text-foreground mb-1.5 block">Dernier niveau d'études</label>
-                    <select required value={form.level} onChange={(e) => update('level', e.target.value)} className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm font-body ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                    <select required value={form.level} onChange={(e) => update('level', e.target.value)} className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm font-body ring-offset-background focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
                       <option value="">Sélectionner</option>
                       <option value="CM2">CM2</option>
                       <option value="3ème">Classe de 3ème</option>
@@ -234,7 +234,7 @@ const Admissions = () => {
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div>
                     <label className="text-sm font-body font-medium text-foreground mb-1.5 block">Filière souhaitée</label>
-                    <select required value={form.filiere} onChange={(e) => update('filiere', e.target.value)} className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm font-body ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                    <select required value={form.filiere} onChange={(e) => update('filiere', e.target.value)} className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm font-body ring-offset-background focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring">
                       <option value="">Choisir une filière</option>
                       <optgroup label="Séries BAC">
                         <option value="G1">Secrétariat (G1)</option>

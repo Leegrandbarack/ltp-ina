@@ -56,7 +56,7 @@ const Inscription = () => {
                       required
                       value={form.gender}
                       onChange={(e) => update('gender', e.target.value)}
-                      className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm font-body ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm font-body ring-offset-background focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <option value="">Sélectionner</option>
                       <option value="M">Masculin</option>
@@ -97,7 +97,7 @@ const Inscription = () => {
                       required
                       value={form.filiere}
                       onChange={(e) => update('filiere', e.target.value)}
-                      className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm font-body ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="flex h-10 w-full rounded-lg border border-input bg-background px-3 py-2 text-sm font-body ring-offset-background focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <option value="">Choisir une filière</option>
                       <option value="IMI">Installation & Maintenance Informatique</option>
