@@ -1,4 +1,4 @@
-import { Link } from '@/lib/router-compat';
+import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Phone, Mail } from 'lucide-react';
 
@@ -34,7 +34,7 @@ export const CTASection = () => (
           </div>
 
           <div className="hidden lg:flex flex-col gap-4">
-            <div className="bg-primary-foreground/10 backdrop-blur-xs border border-primary-foreground/10 rounded-xl p-5 flex items-center gap-4">
+            <div className="bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/10 rounded-xl p-5 flex items-center gap-4">
               <div className="w-10 h-10 rounded-lg bg-primary-foreground/10 flex items-center justify-center shrink-0">
                 <Phone className="w-5 h-5 text-primary-foreground" />
               </div>
@@ -43,7 +43,7 @@ export const CTASection = () => (
                 <p className="text-primary-foreground/60 font-body text-xs">+229 97 XX XX XX</p>
               </div>
             </div>
-            <div className="bg-primary-foreground/10 backdrop-blur-xs border border-primary-foreground/10 rounded-xl p-5 flex items-center gap-4">
+            <div className="bg-primary-foreground/10 backdrop-blur-sm border border-primary-foreground/10 rounded-xl p-5 flex items-center gap-4">
               <div className="w-10 h-10 rounded-lg bg-primary-foreground/10 flex items-center justify-center shrink-0">
                 <Mail className="w-5 h-5 text-primary-foreground" />
               </div>
