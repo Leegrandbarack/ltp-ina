@@ -2,7 +2,7 @@
 
 ## Objectif
 
-Rendre le site plus sobre et professionnel, sans répétitions, sans campagne d’inscription et sans aucun libellé d’année scolaire. Faire apparaître correctement les contenus publiés depuis l’administration.
+Rendre le site plus sobre et professionnel, sans répétitions et sans campagne d’inscription. Conserver un libellé indiquant les cours en cours, avec un texte à confirmer, mais supprimer le bandeau d’annonce. Faire apparaître correctement les contenus publiés depuis l’administration.
 
 ## 1. Identité et navigation
 
@@ -15,7 +15,7 @@ Rendre le site plus sobre et professionnel, sans répétitions, sans campagne d�
 
 ## 2. Accueil plus professionnel
 
-- Remplacer les mentions « Inscriptions ouvertes », les années scolaires, les échéances et « Déposer un dossier » par une présentation permanente du lycée.
+- Remplacer les mentions « Inscriptions ouvertes », les anciennes années scolaires, les échéances et « Déposer un dossier » par une présentation permanente du lycée. Afficher le libellé choisi dans l’introduction, sans bandeau.
 - Retirer la bannière actuelle d’inscription, sans inventer d’annonce de remplacement.
 - Organiser l’accueil autour d’une introduction courte, d’un aperçu des formations et des dernières actualités publiées.
 - Limiter la présentation institutionnelle à un bref résumé renvoyant à Présentation ; éviter de répéter localisation, mixité, mission, chiffres et coordonnées dans plusieurs sections.
@@ -43,9 +43,9 @@ Les pages Actualités et Galerie ainsi que les actualités de l’accueil charge
 ## 5. Harmonisation et vérifications
 
 - Corriger les menus, le pied de page, la recherche et les fils d’Ariane pour éliminer les liens vers les pages retirées.
-- Harmoniser les textes et les métadonnées avec le nouveau nom et l’absence de libellé d’année scolaire.
+- Harmoniser les textes et les métadonnées avec le nouveau nom et le libellé confirmé.
 - Aligner les blocs de version HTML/CSS/JavaScript déjà présents dans le projet avec ces changements, s’ils sont toujours disponibles ; ne pas ajouter de nouvelle page publique « Code développeur ».
-- Vérifier sur ordinateur et téléphone la navigation, la présentation fusionnée et l’absence de mentions de dépôt de dossier ou d’année scolaire.
+- Vérifier sur ordinateur et téléphone la navigation, la présentation fusionnée, le libellé choisi, la suppression du bandeau et l’absence de mentions de dépôt de dossier.
 - Tester l’ajout, la modification, la publication et la suppression d’une actualité et d’une photo, puis leur apparition ou disparition côté public, y compris dans un autre onglet. Supprimer les contenus de test à la fin.
 - Vérifier qu’un visiteur non connecté ne peut pas accéder au tableau de bord.
 
