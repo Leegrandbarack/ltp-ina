@@ -12,7 +12,7 @@ const Footer = () => {
                 <GraduationCap className="w-5 h-5 text-primary-foreground" />
               </div>
               <div>
-                <p className="font-display font-bold text-lg">LTP INA</p>
+                <p className="font-display font-bold text-lg">LABEI-LTP-INA</p>
                 <p className="text-primary-foreground/60 text-xs font-body">Lycée Technique Professionnel</p>
               </div>
             </div>
@@ -28,8 +28,6 @@ const Footer = () => {
                 { label: 'Accueil', path: '/' },
                 { label: 'Présentation', path: '/a-propos' },
                 { label: 'Formations', path: '/filieres' },
-                { label: 'Admissions', path: '/admissions' },
-                { label: 'Vie scolaire', path: '/vie-scolaire' },
                 { label: 'Actualités', path: '/actualites' },
                 { label: 'Contact', path: '/contact' },
               ].map((item) => (
@@ -82,7 +80,7 @@ const Footer = () => {
 
         <div className="border-t border-primary-foreground/10 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-primary-foreground/50 text-sm font-body">
-            © {new Date().getFullYear()} Lycée Technique Professionnel d'Ina — Tous droits réservés
+            © {new Date().getFullYear()} LABEI-LTP-INA — Tous droits réservés
           </p>
           <div className="flex gap-4 text-primary-foreground/50 text-xs font-body">
             <Link to="/a-propos" className="hover:text-primary-foreground transition-colors">Mentions légales</Link>

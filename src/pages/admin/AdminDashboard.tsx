@@ -330,7 +330,7 @@ const AdminDashboard = () => {
             <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
               <GraduationCap className="w-4 h-4 text-primary-foreground" />
             </div>
-            <span className="font-display font-bold text-foreground text-sm">Administration — LTP INA</span>
+            <span className="font-display font-bold text-foreground text-sm">Administration — LABEI-LTP-INA</span>
           </div>
           <div className="flex items-center gap-2">
             <Button variant="outline" size="sm" asChild>
@@ -351,7 +351,7 @@ const AdminDashboard = () => {
             Bienvenue dans l'espace administration
           </h1>
           <p className="text-muted-foreground font-body text-sm">
-            Connecté en tant que <span className="font-semibold text-foreground">{user?.email}</span> · Gérez les contenus du site LTP INA depuis ce panneau.
+            Connecté en tant que <span className="font-semibold text-foreground">{user?.email}</span> · Gérez les contenus du site LABEI-LTP-INA depuis ce panneau.
           </p>
         </div>
 

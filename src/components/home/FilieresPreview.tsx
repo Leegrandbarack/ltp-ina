@@ -37,7 +37,7 @@ export const FilieresPreview = () => (
           Nos formations
         </span>
         <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-foreground mb-3">
-          13 filières professionnelles
+          Des parcours techniques et professionnels
         </h2>
         <p className="text-muted-foreground font-body max-w-lg mx-auto">
           Des formations adaptées aux besoins du marché de l'emploi béninois et de la sous-région.
@@ -54,7 +54,7 @@ export const FilieresPreview = () => (
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
               {cat.items.map((f) => (
-                <div
+                <Link to="/filieres"
                   key={f.name}
                   className="bg-card rounded-xl p-5 shadow-soft hover:shadow-elevated hover:-translate-y-1 transition-all duration-300 group cursor-pointer border border-border/50"
                 >
@@ -62,7 +62,7 @@ export const FilieresPreview = () => (
                     <f.icon className="w-5 h-5 text-primary group-hover:text-primary-foreground transition-colors duration-300" />
                   </div>
                   <p className="font-display font-bold text-sm text-foreground">{f.name}</p>
-                </div>
+                </Link>
               ))}
             </div>
           </div>

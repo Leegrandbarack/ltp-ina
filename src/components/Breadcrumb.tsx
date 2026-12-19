@@ -5,10 +5,7 @@ const routeLabels: Record<string, string> = {
   '/': 'Accueil',
   '/a-propos': 'Présentation',
   '/filieres': 'Formations',
-  '/admissions': 'Admissions',
-  '/vie-scolaire': 'Vie scolaire',
   '/actualites': 'Actualités',
-  '/galerie': 'Galerie',
   '/contact': 'Contact',
 };
 

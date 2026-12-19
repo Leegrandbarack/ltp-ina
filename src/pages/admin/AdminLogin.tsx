@@ -64,7 +64,7 @@ const AdminLogin = () => {
             <GraduationCap className="w-7 h-7 text-primary-foreground" />
           </div>
           <h1 className="font-display text-2xl font-bold text-foreground">Administration</h1>
-          <p className="text-muted-foreground font-body text-sm mt-1">LTP INA — Espace réservé</p>
+          <p className="text-muted-foreground font-body text-sm mt-1">LABEI-LTP-INA — Espace réservé</p>
         </div>
 
         <div className="bg-card rounded-xl border border-border/50 p-6 shadow-soft">
@@ -115,7 +115,7 @@ const AdminLogin = () => {
         </div>
 
         <p className="text-center text-muted-foreground font-body text-xs mt-6">
-          Cet espace est réservé au personnel administratif du LTP INA.
+          Cet espace est réservé au personnel administratif du LABEI-LTP-INA.
         </p>
       </div>
     </div>

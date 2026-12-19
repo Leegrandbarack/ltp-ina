@@ -1,23 +1,20 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, GraduationCap, Search } from 'lucide-react';
-import { Button } from '@/components/ui/button';
 import SearchDialog from './SearchDialog';
 
 const navItems = [
   { label: 'Accueil', path: '/' },
   { label: 'Présentation', path: '/a-propos' },
   { label: 'Formations', path: '/filieres' },
-  { label: 'Admissions', path: '/admissions' },
-  { label: 'Vie scolaire', path: '/vie-scolaire' },
   { label: 'Actualités', path: '/actualites' },
-  { label: 'Galerie', path: '/galerie' },
   { label: 'Contact', path: '/contact' },
 ];
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const solid = scrolled || location.pathname !== '/';
   const [searchOpen, setSearchOpen] = useState(false);
   const location = useLocation();
 
@@ -34,7 +31,7 @@ const Header = () => {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
+        solid
           ? 'bg-card/95 backdrop-blur-md shadow-soft border-b border-border'
           : 'bg-transparent'
       }`}
@@ -44,11 +41,11 @@ const Header = () => {
           <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
             <GraduationCap className="w-5 h-5 text-primary-foreground" />
           </div>
-          <div className="hidden sm:block">
-            <p className={`font-display font-bold text-lg leading-tight transition-colors ${scrolled ? 'text-foreground' : 'text-primary-foreground'}`}>
-              LTP INA
+          <div className="block">
+            <p className={`font-display font-bold text-sm sm:text-lg leading-tight transition-colors ${solid ? 'text-foreground' : 'text-primary-foreground'}`}>
+              LABEI-LTP-INA
             </p>
-            <p className={`text-[11px] font-body transition-colors ${scrolled ? 'text-muted-foreground' : 'text-primary-foreground/60'}`}>
+            <p className={`text-[11px] font-body transition-colors ${solid ? 'text-muted-foreground' : 'text-primary-foreground/60'}`}>
               Lycée Technique Professionnel
             </p>
           </div>
@@ -61,10 +58,10 @@ const Header = () => {
               to={item.path}
               className={`px-3 py-2 rounded-lg text-[13px] font-medium font-body transition-all duration-200 ${
                 location.pathname === item.path
-                  ? scrolled
+                  ? solid
                     ? 'bg-primary text-primary-foreground'
                     : 'bg-primary-foreground/20 text-primary-foreground'
-                  : scrolled
+                  : solid
                     ? 'text-foreground hover:bg-muted'
                     : 'text-primary-foreground/80 hover:text-primary-foreground hover:bg-primary-foreground/10'
               }`}
@@ -77,22 +74,19 @@ const Header = () => {
         <div className="hidden lg:flex items-center gap-2">
           <button
             onClick={() => setSearchOpen(true)}
-            className={`p-2 rounded-lg transition-colors ${scrolled ? 'text-foreground hover:bg-muted' : 'text-primary-foreground/80 hover:bg-primary-foreground/10'}`}
+            className={`p-2 rounded-lg transition-colors ${solid ? 'text-foreground hover:bg-muted' : 'text-primary-foreground/80 hover:bg-primary-foreground/10'}`}
             aria-label="Rechercher"
           >
             <Search className="w-4 h-4" />
           </button>
-          <Link to="/admissions">
-            <Button variant="gold" size="sm">S'inscrire</Button>
-          </Link>
         </div>
 
         <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
 
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className={`lg:hidden p-2 rounded-lg transition-colors ${scrolled ? 'text-foreground' : 'text-primary-foreground'}`}
-          aria-label="Menu"
+          className={`lg:hidden p-2 rounded-lg transition-colors ${solid ? 'text-foreground' : 'text-primary-foreground'}`}
+          aria-label="Menu" aria-expanded={isOpen}
         >
           {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
@@ -115,9 +109,7 @@ const Header = () => {
               </Link>
             ))}
             <div className="flex flex-col gap-2 mt-2 pt-2 border-t border-border">
-              <Link to="/admissions">
-                <Button variant="gold" className="w-full">S'inscrire</Button>
-              </Link>
+              <button onClick={() => { setIsOpen(false); setSearchOpen(true); }} className="px-4 py-2 text-left text-foreground">Rechercher</button>
             </div>
           </nav>
         </div>
