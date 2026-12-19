@@ -2,7 +2,7 @@
 
 ## Objectif
 
-Rendre le site plus sobre et professionnel, sans répétitions et sans campagne d’inscription. Conserver un libellé indiquant les cours en cours, avec un texte à confirmer, mais supprimer le bandeau d’annonce. Faire apparaître correctement les contenus publiés depuis l’administration.
+Rendre le site plus sobre et professionnel, sans répétitions et sans campagne d’inscription. Afficher « Année scolaire 2026–2027 » dans l’accueil, sans bandeau d’annonce. Faire apparaître correctement les contenus publiés depuis l’administration.
 
 ## 1. Identité et navigation
 
@@ -15,7 +15,7 @@ Rendre le site plus sobre et professionnel, sans répétitions et sans campagne 
 
 ## 2. Accueil plus professionnel
 
-- Remplacer les mentions « Inscriptions ouvertes », les anciennes années scolaires, les échéances et « Déposer un dossier » par une présentation permanente du lycée. Afficher le libellé choisi dans l’introduction, sans bandeau.
+- Remplacer les mentions « Inscriptions ouvertes », les anciennes années scolaires, les échéances et « Déposer un dossier » par une présentation permanente du lycée. Afficher « Année scolaire 2026–2027 » discrètement dans l’introduction, sans bandeau.
 - Retirer la bannière actuelle d’inscription, sans inventer d’annonce de remplacement.
 - Organiser l’accueil autour d’une introduction courte, d’un aperçu des formations et des dernières actualités publiées.
 - Limiter la présentation institutionnelle à un bref résumé renvoyant à Présentation ; éviter de répéter localisation, mixité, mission, chiffres et coordonnées dans plusieurs sections.
