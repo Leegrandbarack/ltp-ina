@@ -113,7 +113,7 @@ const Filieres = () => {
         <div className="container-custom px-4 sm:px-6 lg:px-8">
           <h1 className="font-display text-4xl sm:text-5xl font-bold text-primary-foreground mb-4">Nos Filières</h1>
           <p className="text-primary-foreground/80 font-body text-lg max-w-2xl mx-auto">
-            Le LTP INA propose des formations diversifiées adaptées aux besoins du marché de l'emploi au Bénin et dans la sous-région.
+            LABEI-LTP-INA propose des formations diversifiées adaptées aux besoins du marché de l'emploi au Bénin et dans la sous-région.
           </p>
         </div>
       </section>
@@ -176,10 +176,10 @@ const Filieres = () => {
         <div className="container-custom text-center animate-on-scroll">
           <h2 className="font-display text-2xl font-bold text-foreground mb-4">Intéressé par nos formations ?</h2>
           <p className="text-muted-foreground font-body mb-6 max-w-lg mx-auto">
-            Consultez les conditions d'admission et déposez votre dossier de préinscription en ligne.
+            Contactez l’établissement pour obtenir des renseignements sur les parcours proposés.
           </p>
-          <Link to="/admissions">
-            <Button variant="default" size="lg">Voir les admissions</Button>
+          <Link to="/contact">
+            <Button variant="default" size="lg">Nous contacter</Button>
           </Link>
         </div>
       </section>

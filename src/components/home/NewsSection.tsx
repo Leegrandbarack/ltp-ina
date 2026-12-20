@@ -1,36 +1,15 @@
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Calendar, Tag } from 'lucide-react';
-import { supabase } from '@/integrations/supabase/client';
-
-type Item = {
-  id: string;
-  title: string;
-  excerpt: string | null;
-  content: string;
-  category: string | null;
-  image_url: string | null;
-  created_at: string;
-};
+import { useContent } from '@/hooks/useContent';
 
 const FALLBACK_IMG = 'https://images.unsplash.com/photo-1523050854058-8df90110c476?w=800&q=80';
 
 export const NewsSection = () => {
-  const [news, setNews] = useState<Item[]>([]);
-
-  useEffect(() => {
-    (async () => {
-      const { data } = await supabase
-        .from('actualites')
-        .select('*')
-        .eq('published', true)
-        .order('created_at', { ascending: false })
-        .limit(3);
-      setNews(data || []);
-    })();
-  }, []);
-
-  if (news.length === 0) return null;
+  const { data = [], isLoading, isError, refetch } = useContent('actualites');
+  const news = data.slice(0, 3);
+  if (isLoading) return <p role="status" className="container-custom py-12 text-muted-foreground">Chargement des actualités…</p>;
+  if (isError) return <div role="alert" className="container-custom py-12 text-muted-foreground">Impossible de charger les actualités. <button onClick={() => refetch()} className="text-primary underline">Réessayer</button></div>;
+  if (!news.length) return <section className="section-padding"><div className="container-custom"><h2 className="font-display text-2xl font-bold mb-4">Actualités</h2><p className="text-muted-foreground">Aucune actualité publiée pour le moment.</p></div></section>;
 
   return (
     <section className="section-padding">

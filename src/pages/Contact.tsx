@@ -22,7 +22,7 @@ const Contact = () => {
         <div className="container-custom px-4 sm:px-6 lg:px-8">
           <h1 className="font-display text-4xl sm:text-5xl font-bold text-primary-foreground mb-4">Contactez-nous</h1>
           <p className="text-primary-foreground/80 font-body text-lg max-w-2xl mx-auto">
-            Pour toute question sur les inscriptions, les formations ou la vie au lycée, n'hésitez pas à nous écrire.
+            Pour toute question sur les formations ou l’établissement, n'hésitez pas à nous écrire.
           </p>
         </div>
       </section>

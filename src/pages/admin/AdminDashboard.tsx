@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
+import { useContent, useContentWrite } from '@/hooks/useContent';
 import { Link } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { useAdminAuth } from '@/hooks/useAdminAuth';
@@ -49,10 +50,19 @@ type Tab = 'dashboard' | 'actualites' | 'documents' | 'galerie';
 const AdminDashboard = () => {
   const { user, loading: authLoading, logout } = useAdminAuth();
   const [tab, setTab] = useState<Tab>('dashboard');
-  const [actualites, setActualites] = useState<Actualite[]>([]);
-  const [documents, setDocuments] = useState<Document[]>([]);
-  const [gallery, setGallery] = useState<GalleryImage[]>([]);
-  const [loading, setLoading] = useState(true);
+  const actQuery = useContent('actualites', true, !!user);
+  const docQuery = useContent('documents', true, !!user);
+  const galQuery = useContent('gallery_images', true, !!user);
+  const actualites = actQuery.data || [];
+  const documents = docQuery.data || [];
+  const gallery = galQuery.data || [];
+  const loading = actQuery.isLoading || docQuery.isLoading || galQuery.isLoading;
+  const loadError = actQuery.isError || docQuery.isError || galQuery.isError;
+  const mutation = useContentWrite();
+  const write = async (operation: () => PromiseLike<{ error: unknown; data: unknown }>) => {
+    try { return await mutation.mutateAsync(operation); }
+    catch (error) { return { error, data: null }; }
+  };
 
   // Form states
   const [showForm, setShowForm] = useState(false);
@@ -67,23 +77,6 @@ const AdminDashboard = () => {
   const [formDescription, setFormDescription] = useState('');
   const [formFile, setFormFile] = useState<File | null>(null);
   const [saving, setSaving] = useState(false);
-
-  const fetchData = async () => {
-    setLoading(true);
-    const [actRes, docRes, galRes] = await Promise.all([
-      supabase.from('actualites').select('*').order('created_at', { ascending: false }),
-      supabase.from('documents').select('*').order('created_at', { ascending: false }),
-      supabase.from('gallery_images').select('*').order('created_at', { ascending: false }),
-    ]);
-    if (actRes.data) setActualites(actRes.data);
-    if (docRes.data) setDocuments(docRes.data);
-    if (galRes.data) setGallery(galRes.data);
-    setLoading(false);
-  };
-
-  useEffect(() => {
-    if (user) fetchData();
-  }, [user]);
 
   const resetForm = () => {
     setShowForm(false);
@@ -150,24 +143,23 @@ const AdminDashboard = () => {
     };
 
     if (editingId) {
-      const { error } = await supabase.from('actualites').update(payload).eq('id', editingId);
-      if (error) toast.error('Erreur lors de la modification.');
+      const { error } = await write(() => supabase.from('actualites').update(payload).eq('id', editingId).select('id'));
+      if (error) { toast.error('Erreur lors de la modification.'); setSaving(false); return; }
       else toast.success('Actualité modifiée.');
     } else {
-      const { error } = await supabase.from('actualites').insert(payload);
-      if (error) toast.error('Erreur lors de la publication.');
-      else toast.success('Actualité publiée.');
+      const { error } = await write(() => supabase.from('actualites').insert(payload).select('id'));
+      if (error) { toast.error('Erreur lors de la publication.'); setSaving(false); return; }
+      else toast.success(formPublished ? 'Actualité publiée.' : 'Brouillon enregistré.');
     }
     setSaving(false);
     resetForm();
-    fetchData();
   };
 
   const handleDeleteActualite = async (id: string) => {
     if (!confirm('Supprimer cette actualité ?')) return;
-    const { error } = await supabase.from('actualites').delete().eq('id', id);
-    if (error) toast.error('Erreur lors de la suppression.');
-    else { toast.success('Actualité supprimée.'); fetchData(); }
+    const { error } = await write(() => supabase.from('actualites').delete().eq('id', id).select('id'));
+    if (error) { toast.error('Erreur lors de la suppression.'); setSaving(false); return; }
+    else { toast.success('Actualité supprimée.'); }
   };
 
   // ========== DOCUMENTS ==========
@@ -212,8 +204,8 @@ const AdminDashboard = () => {
         published: formPublished,
       };
       if (fileUrl) payload.file_url = fileUrl;
-      const { error } = await supabase.from('documents').update(payload).eq('id', editingId);
-      if (error) toast.error('Erreur lors de la modification.');
+      const { error } = await write(() => supabase.from('documents').update(payload).eq('id', editingId).select('id'));
+      if (error) { toast.error('Erreur lors de la modification.'); setSaving(false); return; }
       else toast.success('Document modifié.');
     } else {
       if (!fileUrl) {
@@ -221,27 +213,26 @@ const AdminDashboard = () => {
         setSaving(false);
         return;
       }
-      const { error } = await supabase.from('documents').insert({
+      const { error } = await write(() => supabase.from('documents').insert({
         title: formTitle.trim(),
         description: formDescription.trim() || null,
         file_url: fileUrl,
         category: formCategory,
         published: formPublished,
         author_id: user?.id,
-      });
-      if (error) toast.error("Erreur lors de l'ajout.");
+      }).select('id'));
+      if (error) { toast.error("Erreur lors de l'ajout."); setSaving(false); return; }
       else toast.success('Document ajouté.');
     }
     setSaving(false);
     resetForm();
-    fetchData();
   };
 
   const handleDeleteDocument = async (id: string) => {
     if (!confirm('Supprimer ce document ?')) return;
-    const { error } = await supabase.from('documents').delete().eq('id', id);
-    if (error) toast.error('Erreur lors de la suppression.');
-    else { toast.success('Document supprimé.'); fetchData(); }
+    const { error } = await write(() => supabase.from('documents').delete().eq('id', id).select('id'));
+    if (error) { toast.error('Erreur lors de la suppression.'); setSaving(false); return; }
+    else { toast.success('Document supprimé.'); }
   };
 
   // ========== GALLERY ==========
@@ -278,36 +269,35 @@ const AdminDashboard = () => {
     }
 
     if (editingId) {
-      const { error } = await supabase.from('gallery_images').update({
+      const { error } = await write(() => supabase.from('gallery_images').update({
         title: formTitle.trim(),
         category: formCategory,
         published: formPublished,
         image_url: imageUrl,
-      }).eq('id', editingId);
-      if (error) toast.error('Erreur lors de la modification.');
+      }).eq('id', editingId).select('id'));
+      if (error) { toast.error('Erreur lors de la modification.'); setSaving(false); return; }
       else toast.success('Image modifiée.');
     } else {
-      const { error } = await supabase.from('gallery_images').insert({
+      const { error } = await write(() => supabase.from('gallery_images').insert({
         title: formTitle.trim(),
         category: formCategory,
         published: formPublished,
         image_url: imageUrl,
         author_id: user?.id,
-      });
-      if (error) toast.error("Erreur lors de l'ajout.");
+      }).select('id'));
+      if (error) { toast.error("Erreur lors de l'ajout."); setSaving(false); return; }
       else toast.success('Image ajoutée.');
     }
 
     setSaving(false);
     resetForm();
-    fetchData();
   };
 
   const handleDeleteGallery = async (id: string) => {
     if (!confirm('Supprimer cette image ?')) return;
-    const { error } = await supabase.from('gallery_images').delete().eq('id', id);
-    if (error) toast.error('Erreur lors de la suppression.');
-    else { toast.success('Image supprimée.'); fetchData(); }
+    const { error } = await write(() => supabase.from('gallery_images').delete().eq('id', id).select('id'));
+    if (error) { toast.error('Erreur lors de la suppression.'); setSaving(false); return; }
+    else { toast.success('Image supprimée.'); }
   };
 
   if (authLoading) {
@@ -355,6 +345,7 @@ const AdminDashboard = () => {
           </p>
         </div>
 
+        {loadError && <div role="alert" className="bg-destructive/10 text-destructive p-4 rounded-lg mb-6">Impossible de charger les contenus. <button className="underline" onClick={() => { actQuery.refetch(); docQuery.refetch(); galQuery.refetch(); }}>Réessayer</button></div>}
         <div className="flex gap-2 mb-6 flex-wrap">
           <Button variant={tab === 'dashboard' ? 'default' : 'outline'} size="sm" onClick={() => { setTab('dashboard'); resetForm(); }}>
             <LayoutDashboard className="w-4 h-4 mr-1" /> Tableau de bord
@@ -478,8 +469,8 @@ const AdminDashboard = () => {
 
                 <div className="space-y-4">
                   <div>
-                    <Label className="font-body text-sm">Titre</Label>
-                    <Input value={formTitle} onChange={(e) => setFormTitle(e.target.value)} placeholder="Titre" />
+                    <Label htmlFor="content-title" className="font-body text-sm">Titre</Label>
+                    <Input id="content-title" value={formTitle} onChange={(e) => setFormTitle(e.target.value)} placeholder="Titre" />
                   </div>
 
                   {tab === 'actualites' && (
@@ -489,16 +480,16 @@ const AdminDashboard = () => {
                         <Input value={formExcerpt} onChange={(e) => setFormExcerpt(e.target.value)} placeholder="Court résumé" />
                       </div>
                       <div>
-                        <Label className="font-body text-sm">Contenu</Label>
-                        <Textarea value={formContent} onChange={(e) => setFormContent(e.target.value)} placeholder="Contenu de l'actualité..." rows={6} />
+                        <Label htmlFor="content-body" className="font-body text-sm">Contenu</Label>
+                        <Textarea id="content-body" value={formContent} onChange={(e) => setFormContent(e.target.value)} placeholder="Contenu de l'actualité..." rows={6} />
                       </div>
                       <div>
                         <Label className="font-body text-sm">Image — uploader un fichier</Label>
                         <Input type="file" accept="image/*" onChange={(e) => setFormImageFile(e.target.files?.[0] || null)} />
                       </div>
                       <div>
-                        <Label className="font-body text-sm">…ou URL d'image</Label>
-                        <Input value={formImageUrl} onChange={(e) => setFormImageUrl(e.target.value)} placeholder="https://..." />
+                        <Label htmlFor="content-image" className="font-body text-sm">…ou URL d'image</Label>
+                        <Input id="content-image" value={formImageUrl} onChange={(e) => setFormImageUrl(e.target.value)} placeholder="https://..." />
                       </div>
                       {formImageUrl && !formImageFile && (
                         <img src={formImageUrl} alt="Aperçu" className="rounded-lg max-h-40 object-cover border border-border" />
@@ -526,8 +517,8 @@ const AdminDashboard = () => {
                         <Input type="file" accept="image/*" onChange={(e) => setFormImageFile(e.target.files?.[0] || null)} />
                       </div>
                       <div>
-                        <Label className="font-body text-sm">…ou URL d'image</Label>
-                        <Input value={formImageUrl} onChange={(e) => setFormImageUrl(e.target.value)} placeholder="https://..." />
+                        <Label htmlFor="content-image" className="font-body text-sm">…ou URL d'image</Label>
+                        <Input id="content-image" value={formImageUrl} onChange={(e) => setFormImageUrl(e.target.value)} placeholder="https://..." />
                       </div>
                       {formImageUrl && !formImageFile && (
                         <img src={formImageUrl} alt="Aperçu" className="rounded-lg max-h-40 object-cover border border-border" />
@@ -536,13 +527,13 @@ const AdminDashboard = () => {
                   )}
 
                   <div>
-                    <Label className="font-body text-sm">Catégorie</Label>
-                    <Input value={formCategory} onChange={(e) => setFormCategory(e.target.value)} placeholder={tab === 'galerie' ? 'Infrastructures, Ateliers, Cérémonies...' : 'general'} />
+                    <Label htmlFor="content-category" className="font-body text-sm">Catégorie</Label>
+                    <Input id="content-category" value={formCategory} onChange={(e) => setFormCategory(e.target.value)} placeholder={tab === 'galerie' ? 'Infrastructures, Ateliers, Cérémonies...' : 'general'} />
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <Switch checked={formPublished} onCheckedChange={setFormPublished} />
-                    <Label className="font-body text-sm">Publié (visible sur le site)</Label>
+                    <Switch id="content-published" checked={formPublished} onCheckedChange={setFormPublished} />
+                    <Label htmlFor="content-published" className="font-body text-sm">Publié (visible sur le site)</Label>
                   </div>
 
                   <Button
@@ -554,7 +545,7 @@ const AdminDashboard = () => {
                     disabled={saving}
                   >
                     {saving ? <Loader2 className="w-4 h-4 mr-1 animate-spin" /> : <Upload className="w-4 h-4 mr-1" />}
-                    {editingId ? 'Enregistrer' : 'Publier'}
+                    {editingId ? 'Enregistrer' : formPublished ? 'Publier' : 'Enregistrer le brouillon'}
                   </Button>
                 </div>
               </div>
@@ -585,10 +576,10 @@ const AdminDashboard = () => {
                       </div>
                     </div>
                     <div className="flex gap-1 shrink-0">
-                      <Button variant="ghost" size="sm" onClick={() => handleEditActualite(a)}>
+                      <Button variant="ghost" size="sm" aria-label={`Modifier : ${a.title}`} onClick={() => handleEditActualite(a)}>
                         <Pencil className="w-3.5 h-3.5" />
                       </Button>
-                      <Button variant="ghost" size="sm" onClick={() => handleDeleteActualite(a.id)} className="text-destructive hover:text-destructive">
+                      <Button variant="ghost" size="sm" aria-label={`Supprimer : ${a.title}`} onClick={() => handleDeleteActualite(a.id)} className="text-destructive hover:text-destructive">
                         <Trash2 className="w-3.5 h-3.5" />
                       </Button>
                     </div>
@@ -614,10 +605,10 @@ const AdminDashboard = () => {
                         <p className="text-muted-foreground font-body text-xs mb-2">{g.category}</p>
                       )}
                       <div className="flex gap-1 justify-end">
-                        <Button variant="ghost" size="sm" onClick={() => handleEditGallery(g)}>
+                        <Button variant="ghost" size="sm" aria-label={`Modifier : ${g.title}`} onClick={() => handleEditGallery(g)}>
                           <Pencil className="w-3.5 h-3.5" />
                         </Button>
-                        <Button variant="ghost" size="sm" onClick={() => handleDeleteGallery(g.id)} className="text-destructive hover:text-destructive">
+                        <Button variant="ghost" size="sm" aria-label={`Supprimer : ${g.title}`} onClick={() => handleDeleteGallery(g.id)} className="text-destructive hover:text-destructive">
                           <Trash2 className="w-3.5 h-3.5" />
                         </Button>
                       </div>
@@ -642,10 +633,10 @@ const AdminDashboard = () => {
                       </p>
                     </div>
                     <div className="flex gap-1 shrink-0">
-                      <Button variant="ghost" size="sm" onClick={() => handleEditDocument(d)}>
+                      <Button variant="ghost" size="sm" aria-label={`Modifier : ${d.title}`} onClick={() => handleEditDocument(d)}>
                         <Pencil className="w-3.5 h-3.5" />
                       </Button>
-                      <Button variant="ghost" size="sm" onClick={() => handleDeleteDocument(d.id)} className="text-destructive hover:text-destructive">
+                      <Button variant="ghost" size="sm" aria-label={`Supprimer : ${d.title}`} onClick={() => handleDeleteDocument(d.id)} className="text-destructive hover:text-destructive">
                         <Trash2 className="w-3.5 h-3.5" />
                       </Button>
                     </div>

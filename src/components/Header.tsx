@@ -14,9 +14,9 @@ const navItems = [
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const solid = scrolled || location.pathname !== '/';
   const [searchOpen, setSearchOpen] = useState(false);
   const location = useLocation();
+  const solid = scrolled || location.pathname !== '/';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);

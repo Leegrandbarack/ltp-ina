@@ -8,18 +8,19 @@ const htmlCode = `<!DOCTYPE html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LTP Ina - Lycée Technique Professionnel d'Ina</title>
+  <title>LABEI-LTP-INA - Lycée Technique Professionnel d'Ina</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <!-- Header -->
   <header class="header" id="header">
     <div class="container header-inner">
-      <a href="#" class="logo">LTP Ina</a>
+      <a href="#" class="logo">LABEI-LTP-INA</a>
       <nav class="nav" id="nav">
         <a href="#accueil">Accueil</a>
-        <a href="#apropos">À propos</a>
+        <a href="#apropos">Présentation</a>
         <a href="#filieres">Filières</a>
+        <a href="#actualites">Actualités</a>
         <a href="#contact">Contact</a>
       </nav>
       <button class="menu-btn" id="menuBtn">☰</button>
@@ -31,24 +32,25 @@ const htmlCode = `<!DOCTYPE html>
     <div class="hero-overlay"></div>
     <div class="hero-content">
       <h1>Lycée Technique Professionnel d'Ina</h1>
-      <p>Former les talents techniques de demain au Bénin</p>
+      <p>Année scolaire 2026–2027</p>
       <div class="hero-btns">
         <a href="#filieres" class="btn btn-primary">Découvrir</a>
-        <a href="#contact" class="btn btn-outline">S'inscrire</a>
+        <a href="#contact" class="btn btn-outline">Nous contacter</a>
       </div>
     </div>
   </section>
 
-  <!-- À propos -->
+  <!-- Présentation -->
   <section class="section" id="apropos">
     <div class="container">
-      <h2 class="section-title">À propos du lycée</h2>
+      <h2 class="section-title">Présentation du lycée</h2>
       <p class="section-text">
-        Situé à Ina, commune de Bembéréké (Borgou), le LTP d'Ina forme
-        chaque année des centaines de jeunes dans plus de 12 filières
-        techniques et professionnelles. Notre mission : former des
-        techniciens compétents pour le développement du Bénin.
+        Situé à Ina, commune de Bembéréké (Borgou), LABEI-LTP-INA forme
+        dans les métiers du tertiaire, de l’industrie et du bâtiment.
+        Le lycée est un établissement public mixte sous tutelle du MESTFP.
       </p>
+      <h3>Le lycée en images</h3>
+      <p>Les photos de l’établissement sont disponibles sur le site officiel, dans la page Présentation.</p>
     </div>
   </section>
 
@@ -56,45 +58,30 @@ const htmlCode = `<!DOCTYPE html>
   <section class="section section-alt" id="filieres">
     <div class="container">
       <h2 class="section-title">Nos Filières</h2>
+      <h3>Filières menant au CAP</h3>
       <div class="grid">
-        <div class="card">
-          <h3>Secrétariat (G1)</h3>
-          <p>Bureautique, communication et gestion administrative.</p>
-        </div>
-        <div class="card">
-          <h3>Comptabilité (G2)</h3>
-          <p>Comptabilité générale, gestion financière et fiscalité.</p>
-        </div>
-        <div class="card">
-          <h3>Commerce (G3)</h3>
-          <p>Techniques de vente, marketing et négociation.</p>
-        </div>
-        <div class="card">
-          <h3>Génie Civil (F4)</h3>
-          <p>Construction, dessin technique et conduite de chantiers.</p>
-        </div>
-        <div class="card">
-          <h3>IMI</h3>
-          <p>Installation et maintenance informatique, réseaux.</p>
-        </div>
-        <div class="card">
-          <h3>Mécanique Auto</h3>
-          <p>Diagnostic, réparation et entretien de véhicules.</p>
-        </div>
-        <div class="card">
-          <h3>Électricité</h3>
-          <p>Installations électriques et normes de sécurité.</p>
-        </div>
-        <div class="card">
-          <h3>Menuiserie</h3>
-          <p>Travail du bois, fabrication de meubles et charpente.</p>
-        </div>
-        <div class="card">
-          <h3>Maçonnerie</h3>
-          <p>Techniques de maçonnerie, enduits et béton armé.</p>
-        </div>
+        <div class="card"><h3>Secrétariat (G1)</h3><p>Techniques de secrétariat, gestion administrative, bureautique et communication professionnelle.</p></div>
+        <div class="card"><h3>Comptabilité (G2)</h3><p>Comptabilité générale, gestion financière, fiscalité et analyse des comptes d'entreprises.</p></div>
+        <div class="card"><h3>Commerce (G3)</h3><p>Techniques commerciales, marketing, gestion des stocks et négociation commerciale.</p></div>
+        <div class="card"><h3>Électrotechnique (F3)</h3><p>Installations électriques domestiques et industrielles, automatisme et maintenance des équipements électriques.</p></div>
+        <div class="card"><h3>Construction en Bâtiment (CB)</h3><p>Techniques de construction, lecture de plans, coffrage, ferraillage et réalisation d'ouvrages de bâtiment.</p></div>
+        <div class="card"><h3>Mécanique Automobile (MA)</h3><p>Diagnostic, entretien et réparation de véhicules automobiles, moteurs et systèmes mécaniques.</p></div>
+        <div class="card"><h3>Opérateur-Géomètre (OG)</h3><p>Levés topographiques, bornage, cartographie et utilisation d'instruments de mesure sur le terrain.</p></div>
+        <div class="card"><h3>Ouvrage en Bois et en Bâtiment (OBB)</h3><p>Fabrication et pose d'ouvrages en bois pour le bâtiment : charpente, menuiserie, coffrage et agencement.</p></div>
       </div>
+      <h3>Filières spécifiques</h3>
+      <div class="grid">
+        <div class="card"><h3>Installation et Maintenance en Informatique (IMI)</h3><p>Installation, configuration, maintenance et dépannage de systèmes informatiques et réseaux locaux.</p></div>
+        <div class="card"><h3>Eau et Assainissement (EA)</h3><p>Adduction d'eau potable, assainissement des eaux usées, plomberie et gestion des réseaux hydrauliques.</p></div>
+        <div class="card"><h3>Technicien en Étude du Bâtiment (TEB)</h3><p>Dessin technique du bâtiment, étude de structures, lecture et conception de plans architecturaux.</p></div>
+        <div class="card"><h3>Réalisation de Gros Œuvre (RGO)</h3><p>Construction de structures porteuses, fondations, murs, dalles et ouvrages en béton armé.</p></div>
+      </div>
+
     </div>
+  </section>
+
+  <section class="section section-alt" id="actualites">
+    <div class="container"><h2 class="section-title">Actualités</h2><p>Consultez les publications de l’administration sur le site officiel LABEI-LTP-INA.</p></div>
   </section>
 
   <!-- Contact -->
@@ -104,7 +91,7 @@ const htmlCode = `<!DOCTYPE html>
       <div class="contact-grid">
         <div class="contact-info">
           <p><strong>Adresse :</strong> Ina, Bembéréké, Borgou, Bénin</p>
-          <p><strong>Email :</strong> contact@ltp-ina.bj</p>
+          <p><strong>Email :</strong> ltpina@education.gouv.bj</p>
           <p><strong>Tél :</strong> +229 XX XX XX XX</p>
         </div>
         <form class="contact-form" id="contactForm">
@@ -120,7 +107,7 @@ const htmlCode = `<!DOCTYPE html>
   <!-- Footer -->
   <footer class="footer">
     <div class="container">
-      <p>&copy; 2025 Lycée Technique Professionnel d'Ina. Tous droits réservés.</p>
+      <p>&copy; LABEI-LTP-INA. Tous droits réservés.</p>
     </div>
   </footer>
 

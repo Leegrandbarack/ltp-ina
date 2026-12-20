@@ -1,36 +1,12 @@
-import { useEffect, useState } from 'react';
 import { Calendar, Loader2 } from 'lucide-react';
-import { supabase } from '@/integrations/supabase/client';
+import { useContent } from '@/hooks/useContent';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
-
-type Actualite = {
-  id: string;
-  title: string;
-  content: string;
-  excerpt: string | null;
-  image_url: string | null;
-  category: string | null;
-  created_at: string;
-};
 
 const FALLBACK_IMG = 'https://images.unsplash.com/photo-1523050854058-8df90110c476?w=800&q=80';
 
 const Actualites = () => {
   const ref = useScrollAnimation();
-  const [items, setItems] = useState<Actualite[]>([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    (async () => {
-      const { data } = await supabase
-        .from('actualites')
-        .select('*')
-        .eq('published', true)
-        .order('created_at', { ascending: false });
-      setItems(data || []);
-      setLoading(false);
-    })();
-  }, []);
+  const { data: items = [], isLoading: loading, isError, refetch } = useContent('actualites');
 
   return (
     <div ref={ref}>
@@ -52,6 +28,8 @@ const Actualites = () => {
             <div className="flex justify-center py-20">
               <Loader2 className="w-8 h-8 animate-spin text-primary" />
             </div>
+          ) : isError ? (
+            <div role="alert" className="text-center py-12 text-muted-foreground"><p>Impossible de charger les actualités.</p><button className="text-primary underline mt-3" onClick={() => refetch()}>Réessayer</button></div>
           ) : items.length === 0 ? (
             <p className="text-center text-muted-foreground font-body py-20">
               Aucune actualité publiée pour le moment.
@@ -83,8 +61,8 @@ const Actualites = () => {
                       {new Date(article.created_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
                     </div>
                     <h3 className="font-display text-lg font-bold text-foreground mb-2 line-clamp-2 group-hover:text-primary transition-colors">{article.title}</h3>
-                    <p className="text-muted-foreground font-body text-sm leading-relaxed line-clamp-4">
-                      {article.excerpt || article.content}
+                    <p className="text-muted-foreground font-body text-sm leading-relaxed whitespace-pre-line">
+                      {article.content}
                     </p>
                   </div>
                 </article>

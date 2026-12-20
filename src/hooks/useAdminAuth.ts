@@ -10,59 +10,35 @@ export const useAdminAuth = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      async (_event, session) => {
-        if (!session?.user) {
-          setUser(null);
-          setIsAdmin(false);
-          setLoading(false);
-          navigate('/admin');
-          return;
-        }
-
-        setUser(session.user);
-
-        // Check admin role
-        const { data: roles } = await supabase
-          .from('user_roles')
-          .select('role')
-          .eq('user_id', session.user.id)
-          .eq('role', 'admin');
-
-        const hasAdmin = roles && roles.length > 0;
-        setIsAdmin(hasAdmin);
-        setLoading(false);
-
-        if (!hasAdmin) {
-          await supabase.auth.signOut();
-          navigate('/admin');
-        }
-      }
-    );
-
-    supabase.auth.getSession().then(async ({ data: { session } }) => {
-      if (!session?.user) {
-        setLoading(false);
+    let active = true;
+    let revision = 0;
+    const check = async (nextUser: User | null) => {
+      const current = ++revision;
+      if (!nextUser) {
+        if (active) { setUser(null); setIsAdmin(false); setLoading(false); navigate('/admin', { replace: true }); }
         return;
       }
-      setUser(session.user);
-      const { data: roles } = await supabase
-        .from('user_roles')
-        .select('role')
-        .eq('user_id', session.user.id)
-        .eq('role', 'admin');
-      
-      setIsAdmin(roles && roles.length > 0 ? true : false);
+      const { data, error } = await supabase.from('user_roles').select('role').eq('user_id', nextUser.id).eq('role', 'admin');
+      if (!active || current !== revision) return;
+      const allowed = !error && !!data?.length;
+      setUser(allowed ? nextUser : null);
+      setIsAdmin(allowed);
       setLoading(false);
+      if (!allowed) navigate('/admin', { replace: true });
+    };
+    // Never await an authenticated API call inside the auth callback's lock.
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      queueMicrotask(() => { if (active) void check(session?.user || null); });
     });
-
-    return () => subscription.unsubscribe();
+    void supabase.auth.getSession().then(({ data }) => { if (active) void check(data.session?.user || null); });
+    return () => { active = false; subscription.unsubscribe(); };
   }, [navigate]);
 
   const logout = async () => {
     await supabase.auth.signOut();
-    navigate('/admin');
+    setUser(null);
+    setIsAdmin(false);
+    navigate('/admin', { replace: true });
   };
-
   return { user, isAdmin, loading, logout };
 };

@@ -1,4 +1,5 @@
 import { Target, Eye, Shield, Lightbulb, Award, Heart } from 'lucide-react';
+import Galerie from './Galerie';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
 const values = [
@@ -6,14 +7,6 @@ const values = [
   { icon: Award, title: 'Travail', desc: 'Nous encourageons l\'effort régulier. La réussite passe par un travail constant, en classe comme à l\'atelier.' },
   { icon: Lightbulb, title: 'Ouverture', desc: 'Nos formations évoluent en fonction des réalités du marché. Nous restons attentifs aux besoins des entreprises locales.' },
   { icon: Heart, title: 'Solidarité', desc: 'La vie en communauté au lycée développe l\'entraide. Les élèves apprennent à travailler ensemble et à se soutenir.' },
-];
-
-const timeline = [
-  { year: '2001', event: 'Ouverture du lycée avec trois filières initiales, dans le cadre de la politique de décentralisation de l\'offre de formation technique au Bénin.' },
-  { year: '2005', event: 'Ajout des filières Génie Civil et Électricité. Construction des premiers ateliers avec l\'appui du budget national.' },
-  { year: '2010', event: 'Création de la filière IMI (Informatique) suite à la demande croissante. Achèvement du bâtiment administratif.' },
-  { year: '2018', event: 'Réhabilitation des ateliers de mécanique et menuiserie grâce à un partenariat avec la coopération technique allemande.' },
-  { year: '2023', event: 'Équipement du laboratoire informatique : 30 postes, vidéoprojecteur et connexion internet pour la filière IMI.' },
 ];
 
 const APropos = () => {
@@ -42,34 +35,13 @@ const APropos = () => {
             <div className="animate-on-scroll">
               <span className="inline-block text-accent font-body font-semibold text-xs uppercase tracking-[0.2em] mb-3">Notre histoire</span>
               <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-foreground mb-6">Un établissement ancré dans son territoire</h2>
-              <p className="text-muted-foreground font-body leading-relaxed mb-4">
-                Le Lycée Technique Professionnel d'Ina a été créé au début des années 2000 dans l'arrondissement d'Ina, commune de Bembéréké, département du Borgou. L'objectif était de rapprocher l'offre de formation technique des populations du nord du Bénin, qui devaient auparavant se déplacer jusqu'à Parakou ou Natitingou.
-              </p>
-              <p className="text-muted-foreground font-body leading-relaxed mb-4">
-                L'établissement a démarré modestement avec trois filières et une dizaine d'enseignants. Au fil des années, de nouveaux bâtiments ont été construits, les ateliers équipés, et l'offre de formation élargie pour répondre aux besoins du marché local.
-              </p>
-              <p className="text-muted-foreground font-body leading-relaxed">
-                Aujourd'hui, le LTP INA accueille environ 800 élèves — garçons et filles — répartis dans 12 filières. L'établissement est placé sous la tutelle du Ministère des Enseignements Secondaire, Technique et de la Formation Professionnelle (MESTFP).
-              </p>
+              <p className="text-muted-foreground font-body leading-relaxed mb-4">Le Lycée Technique Professionnel d’Ina propose un enseignement qui associe les connaissances théoriques et les savoir-faire professionnels. Les formations couvrent les métiers du tertiaire, de l’industrie et du bâtiment.</p>
+              <p className="text-muted-foreground font-body leading-relaxed">En classe et à l’atelier, le travail régulier, la pratique et le respect des consignes accompagnent l’apprentissage des élèves.</p>
             </div>
 
-            {/* Timeline */}
-            <div className="animate-on-scroll" style={{ transitionDelay: '150ms' }}>
-              <h3 className="font-display text-xl font-bold text-foreground mb-6">Dates clés</h3>
-              <div className="space-y-6 relative">
-                <div className="absolute left-[15px] top-2 bottom-2 w-0.5 bg-border" />
-                {timeline.map((t) => (
-                  <div key={t.year} className="flex gap-4 relative">
-                    <div className="w-8 h-8 rounded-full gradient-primary flex items-center justify-center shrink-0 z-10">
-                      <span className="text-primary-foreground font-display font-bold text-[10px]">{t.year.slice(2)}</span>
-                    </div>
-                    <div className="bg-card rounded-lg p-4 border border-border/50 flex-1">
-                      <p className="font-display font-bold text-sm text-primary mb-1">{t.year}</p>
-                      <p className="text-muted-foreground font-body text-sm leading-relaxed">{t.event}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
+            <div className="bg-secondary rounded-xl p-8">
+              <h3 className="font-display text-xl font-bold mb-4">LABEI-LTP-INA</h3>
+              <p className="font-body text-muted-foreground leading-relaxed">Le Lycée Technique Professionnel d’Ina est un établissement public mixte situé à Bembéréké, dans le département du Borgou. Son enseignement relève du MESTFP.</p>
             </div>
           </div>
         </div>
@@ -149,6 +121,7 @@ const APropos = () => {
           </div>
         </div>
       </section>
+      <Galerie />
     </div>
   );
 };
