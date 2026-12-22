@@ -3,7 +3,7 @@ import { ArrowRight, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 export const HeroSection = () => (
-  <section className="bg-primary text-primary-foreground pt-32 pb-20 sm:pt-40 sm:pb-28">
+  <section className="bg-brand-deep text-brand-deep-foreground pt-32 pb-20 sm:pt-40 sm:pb-28">
     <div className="container-custom px-4 sm:px-6 lg:px-8">
       <div className="grid lg:grid-cols-5 gap-12 lg:gap-16 items-center">
         <div className="lg:col-span-3 animate-fade-in-up">

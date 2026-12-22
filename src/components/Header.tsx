@@ -1,6 +1,7 @@
+import schoolLogo from "@/assets/logo-ltp-ina.jpg.asset.json";
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, GraduationCap, Search } from 'lucide-react';
+import { Menu, X, Search } from 'lucide-react';
 import SearchDialog from './SearchDialog';
 
 const navItems = [
@@ -38,9 +39,7 @@ const Header = () => {
     >
       <div className="container-custom flex items-center justify-between h-16 sm:h-[72px] px-4 sm:px-6 lg:px-8">
         <Link to="/" className="flex items-center gap-3 group">
-          <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-            <GraduationCap className="w-5 h-5 text-primary-foreground" />
-          </div>
+          <img src={schoolLogo.url} alt="Logo du Lycée Technique Professionnel d’Ina" className="w-16 h-12 sm:w-20 sm:h-14 object-contain bg-card rounded-md shrink-0" />
           <div className="block">
             <p className={`font-display font-bold text-sm sm:text-lg leading-tight transition-colors ${solid ? 'text-foreground' : 'text-primary-foreground'}`}>
               LABEI-LTP-INA

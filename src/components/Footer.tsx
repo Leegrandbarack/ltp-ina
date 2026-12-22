@@ -1,16 +1,15 @@
+import schoolLogo from "@/assets/logo-ltp-ina.jpg.asset.json";
 import { Link } from 'react-router-dom';
-import { GraduationCap, MapPin, Phone, Mail, Facebook, ChevronRight } from 'lucide-react';
+import { MapPin, Phone, Mail, Facebook, ChevronRight } from 'lucide-react';
 
 const Footer = () => {
   return (
-    <footer className="bg-primary text-primary-foreground">
+    <footer className="bg-brand-deep text-brand-deep-foreground">
       <div className="container-custom section-padding pb-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-primary-foreground/10 flex items-center justify-center">
-                <GraduationCap className="w-5 h-5 text-primary-foreground" />
-              </div>
+              <img src={schoolLogo.url} alt="Logo du Lycée Technique Professionnel d’Ina" className="w-24 h-20 object-contain bg-card rounded-md shrink-0" />
               <div>
                 <p className="font-display font-bold text-lg">LABEI-LTP-INA</p>
                 <p className="text-primary-foreground/60 text-xs font-body">Lycée Technique Professionnel</p>
@@ -58,15 +57,15 @@ const Footer = () => {
             <h4 className="font-display font-bold text-sm uppercase tracking-wider mb-4">Contact</h4>
             <ul className="space-y-3 font-body text-sm">
               <li className="flex items-start gap-2 text-primary-foreground/70">
-                <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-accent" />
+                <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-gold" />
                 Ina, Commune de Bembéréké, Borgou, Bénin
               </li>
               <li className="flex items-center gap-2 text-primary-foreground/70">
-                <Phone className="w-4 h-4 shrink-0 text-accent" />
+                <Phone className="w-4 h-4 shrink-0 text-gold" />
              +229 97 XX XX XX
               </li>
               <li className="flex items-center gap-2 text-primary-foreground/70">
-                <Mail className="w-4 h-4 shrink-0 text-accent" />
+                <Mail className="w-4 h-4 shrink-0 text-gold" />
                 ltpina@education.gouv.bj
               </li>
             </ul>

@@ -1,3 +1,4 @@
+import schoolLogo from "@/assets/logo-ltp-ina.jpg.asset.json";
 import { useState } from 'react';
 import { Copy, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -15,7 +16,7 @@ const htmlCode = `<!DOCTYPE html>
   <!-- Header -->
   <header class="header" id="header">
     <div class="container header-inner">
-      <a href="#" class="logo">LABEI-LTP-INA</a>
+      <a href="#accueil" class="logo"><img src="${schoolLogo.url}" alt="Logo du Lycée Technique Professionnel d’Ina">LABEI-LTP-INA</a>
       <nav class="nav" id="nav">
         <a href="#accueil">Accueil</a>
         <a href="#apropos">Présentation</a>
@@ -119,7 +120,7 @@ const cssCode = `/* === Reset & Base === */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  color: #333;
+  color: #292D29;
   line-height: 1.6;
 }
 a { text-decoration: none; color: inherit; }
@@ -134,7 +135,7 @@ a { text-decoration: none; color: inherit; }
 .header {
   position: fixed;
   top: 0; left: 0; right: 0;
-  background: #0a3d62;
+  background: #07552D;
   color: #fff;
   z-index: 100;
   padding: 0 20px;
@@ -146,17 +147,21 @@ a { text-decoration: none; color: inherit; }
   height: 60px;
 }
 .logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   font-size: 1.4rem;
   font-weight: 700;
   color: #fff;
 }
+.logo img { width: 64px; height: 48px; object-fit: contain; background: #fff; border-radius: 6px; }
 .nav a {
   color: rgba(255,255,255,0.8);
   margin-left: 24px;
   font-size: 0.95rem;
   transition: color 0.3s;
 }
-.nav a:hover { color: #f9a825; }
+.nav a:hover { color: #F5E500; }
 .menu-btn {
   display: none;
   background: none;
@@ -174,14 +179,14 @@ a { text-decoration: none; color: inherit; }
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: #0a3d62;
+  background: #07552D;
   color: #fff;
   padding-top: 60px;
 }
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(10,61,98,0.85);
+  background: rgba(7,85,45,0.85);
 }
 .hero-content {
   position: relative;
@@ -212,10 +217,10 @@ a { text-decoration: none; color: inherit; }
   border: 2px solid transparent;
 }
 .btn-primary {
-  background: #f9a825;
-  color: #0a3d62;
+  background: #F5E500;
+  color: #07552D;
 }
-.btn-primary:hover { background: #f57f17; }
+.btn-primary:hover { background: #E3D500; }
 .btn-outline {
   border-color: #fff;
   color: #fff;
@@ -230,12 +235,12 @@ a { text-decoration: none; color: inherit; }
   padding: 80px 0;
 }
 .section-alt {
-  background: #f5f7fa;
+  background: #F5F6F3;
 }
 .section-title {
   text-align: center;
   font-size: 2rem;
-  color: #0a3d62;
+  color: #07552D;
   margin-bottom: 40px;
 }
 .section-text {
@@ -264,7 +269,7 @@ a { text-decoration: none; color: inherit; }
   box-shadow: 0 8px 24px rgba(0,0,0,0.12);
 }
 .card h3 {
-  color: #0a3d62;
+  color: #07552D;
   margin-bottom: 8px;
   font-size: 1.15rem;
 }
@@ -297,12 +302,12 @@ a { text-decoration: none; color: inherit; }
 .contact-form input:focus,
 .contact-form textarea:focus {
   outline: none;
-  border-color: #0a3d62;
+  border-color: #07552D;
 }
 
 /* === Footer === */
 .footer {
-  background: #0a3d62;
+  background: #07552D;
   color: rgba(255,255,255,0.7);
   text-align: center;
   padding: 24px 0;
@@ -317,7 +322,7 @@ a { text-decoration: none; color: inherit; }
     flex-direction: column;
     position: absolute;
     top: 60px; left: 0; right: 0;
-    background: #0a3d62;
+    background: #07552D;
     padding: 20px;
   }
   .nav.active a { margin: 8px 0; }

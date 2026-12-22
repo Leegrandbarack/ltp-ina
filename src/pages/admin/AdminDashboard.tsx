@@ -1,3 +1,4 @@
+import schoolLogo from "@/assets/logo-ltp-ina.jpg.asset.json";
 import { useState } from 'react';
 import { useContent, useContentWrite } from '@/hooks/useContent';
 import { Link } from 'react-router-dom';
@@ -9,7 +10,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
 import {
-  GraduationCap, LogOut, Plus, Pencil, Trash2, Newspaper, FileText, Image as ImageIcon,
+  LogOut, Plus, Pencil, Trash2, Newspaper, FileText, Image as ImageIcon,
   Loader2, X, Home, LayoutDashboard, Users, CalendarDays, Upload
 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -317,9 +318,7 @@ const AdminDashboard = () => {
       <header className="bg-card border-b border-border sticky top-0 z-40">
         <div className="container-custom flex items-center justify-between h-14 px-4">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-              <GraduationCap className="w-4 h-4 text-primary-foreground" />
-            </div>
+            <img src={schoolLogo.url} alt="Logo du Lycée Technique Professionnel d’Ina" className="w-14 h-10 object-contain bg-card rounded-md shrink-0" />
             <span className="font-display font-bold text-foreground text-sm">Administration — LABEI-LTP-INA</span>
           </div>
           <div className="flex items-center gap-2">

@@ -1,10 +1,11 @@
+import schoolLogo from "@/assets/logo-ltp-ina.jpg.asset.json";
 import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { GraduationCap, Lock, Mail, AlertCircle } from 'lucide-react';
+import { Lock, Mail, AlertCircle } from 'lucide-react';
 import { toast } from 'sonner';
 
 const AdminLogin = () => {
@@ -60,9 +61,7 @@ const AdminLogin = () => {
     <div className="min-h-screen bg-muted/30 flex items-center justify-center px-4">
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
-          <div className="w-14 h-14 rounded-xl bg-primary flex items-center justify-center mx-auto mb-4">
-            <GraduationCap className="w-7 h-7 text-primary-foreground" />
-          </div>
+          <img src={schoolLogo.url} alt="Logo du Lycée Technique Professionnel d’Ina" className="w-36 h-28 object-contain bg-card rounded-lg mx-auto mb-4" />
           <h1 className="font-display text-2xl font-bold text-foreground">Administration</h1>
           <p className="text-muted-foreground font-body text-sm mt-1">LABEI-LTP-INA — Espace réservé</p>
         </div>
