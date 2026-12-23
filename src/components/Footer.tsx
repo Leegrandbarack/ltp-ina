@@ -1,5 +1,5 @@
 import schoolLogo from "@/assets/logo-ltp-ina.jpg.asset.json";
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { MapPin, Phone, Mail, Facebook, ChevronRight } from 'lucide-react';
 
 const Footer = () => {

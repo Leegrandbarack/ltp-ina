@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useSearchParams, useLocation } from 'react-router-dom';
+import { useSearchParams, useLocation } from '@/lib/router-compat';
 import { useContent } from '@/hooks/useContent';
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 
@@ -13,7 +13,7 @@ const Galerie = () => {
   const category = categories.includes(requested) ? requested : 'Toutes';
   const filtered = category === 'Toutes' ? images : images.filter(i => i.category === category);
   const selected = images.find(i => i.id === selectedId);
-  useEffect(() => { if (hash === '#galerie') document.getElementById('galerie')?.scrollIntoView(); }, [hash]);
+  useEffect(() => { if (hash.replace('#', '') === 'galerie') document.getElementById('galerie')?.scrollIntoView(); }, [hash]);
 
   return (
     <section id="galerie" className="section-padding bg-secondary/40 scroll-mt-24">

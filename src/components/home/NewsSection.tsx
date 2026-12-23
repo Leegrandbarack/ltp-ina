@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { ArrowRight, Calendar, Tag } from 'lucide-react';
 import { useContent } from '@/hooks/useContent';
 

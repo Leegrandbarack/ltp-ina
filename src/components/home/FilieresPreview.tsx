@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { ArrowRight, FileText, Calculator, ShoppingCart, Building2, Monitor, Compass, Zap, PenTool, Car, BrickWall, Droplets } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 

@@ -1,7 +1,7 @@
 import schoolLogo from "@/assets/logo-ltp-ina.jpg.asset.json";
 import { useState } from 'react';
 import { useContent, useContentWrite } from '@/hooks/useContent';
-import { Link } from 'react-router-dom';
+import { Link } from '@/lib/router-compat';
 import { supabase } from '@/integrations/supabase/client';
 import { useAdminAuth } from '@/hooks/useAdminAuth';
 import { Button } from '@/components/ui/button';

@@ -1,6 +1,6 @@
 import schoolLogo from "@/assets/logo-ltp-ina.jpg.asset.json";
 import { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation } from '@/lib/router-compat';
 import { Menu, X, Search } from 'lucide-react';
 import SearchDialog from './SearchDialog';
 
